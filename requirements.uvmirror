@@ -13,7 +13,7 @@ beautifulsoup4==4.15.0
     # via opencodelists
 brotli==1.2.1
     # via whitenoise
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   requests
     #   sentry-sdk
@@ -23,13 +23,13 @@ cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     #   pynacl
 cfgv==3.5.0
     # via pre-commit
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   pytest
     #   tqdm
-coverage==7.17.3
+coverage==7.17.4
     # via pytest-cov
 crispy-bootstrap4==2026.2
     # via opencodelists
@@ -79,9 +79,9 @@ djangorestframework==3.18.3
 djhtml==3.0.11
 et-xmlfile==2.0.0
     # via openpyxl
-faker==40.54.0
+faker==40.63.0
     # via opencodelists
-filelock==4.2.10
+filelock==4.3.0
     # via
     #   python-discovery
     #   virtualenv
@@ -93,11 +93,11 @@ googleapis-common-protos==1.76.0
     #   opentelemetry-exporter-otlp-proto-http
 greenlet==3.5.6
     # via playwright
-grpcio==1.85.1
+grpcio==1.85.3
     # via opentelemetry-exporter-otlp-proto-grpc
 gunicorn==27.0.1
     # via opencodelists
-hypothesis==6.170.15
+hypothesis==6.170.17
 identify==2.6.20
     # via pre-commit
 idna==3.20
@@ -112,7 +112,7 @@ lxml==6.1.3
     # via opencodelists
 markdown2==2.5.5
     # via opencodelists
-nh3==0.3.7
+nh3==0.3.8
     # via opencodelists
 nodeenv==1.12.0
     # via pre-commit
@@ -184,7 +184,7 @@ packaging==26.3
     #   virtualenv
 pandas==3.1.1
 paramiko==5.1.0
-platformdirs==4.14.5
+platformdirs==4.14.8
     # via virtualenv
 playwright==1.65.2
     # via pytest-playwright
@@ -213,13 +213,13 @@ pytest-django==4.14.0
 pytest-playwright==0.10.0
 python-dateutil==4.0.0
     # via pandas
-python-discovery==1.9.5
+python-discovery==1.9.6
     # via virtualenv
 python-ipware==4.1.1
     # via django-ipware
-python-slugify==9.1.3
+python-slugify==9.2.0
     # via pytest-playwright
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   pre-commit
     #   responses
@@ -232,7 +232,7 @@ requests==2.34.2
     #   opentelemetry-exporter-otlp-proto-http
     #   responses
 responses==0.26.3
-ruff==0.17.5
+ruff==0.17.6
 sentry-sdk==2.75.0
     # via opencodelists
 six==1.17.0
@@ -243,7 +243,7 @@ slippers==0.7.1
     # via opencodelists
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==4.1.1
+soupsieve==4.1.3
     # via beautifulsoup4
 sqlean-py==3.50.4.5
     # via opencodelists
@@ -283,7 +283,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.15.6
+virtualenv==21.15.12
     # via pre-commit
 whitenoise==6.12.0
     # via opencodelists

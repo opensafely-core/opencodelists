@@ -5,6 +5,7 @@ import responses
 from requests.exceptions import HTTPError, Timeout
 
 from coding_systems.bnf.fetch_data import (
+    BNFReleaseNameError,
     download_csv,
     fetch_data,
     get_release_metadata,
@@ -190,7 +191,7 @@ def test_parse_name(name):
     ],
 )
 def test_parse_name_invalid(name):
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(BNFReleaseNameError) as exc_info:
         parse_name(name)
 
     assert str(exc_info.value) == (f"Unexpected BNF release name: {name}")

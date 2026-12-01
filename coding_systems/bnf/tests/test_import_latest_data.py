@@ -4,6 +4,9 @@ from unittest.mock import patch
 import pytest
 from django.core.management import call_command
 
+from coding_systems.bnf.fetch_data import (
+    BNFReleaseNameError,
+)
 from coding_systems.versioning.models import CodingSystemRelease, ReleaseState
 
 
@@ -121,7 +124,6 @@ def test_import_latest_data_latest_coding_system_release_already_exists(
 
 def test_import_latest_data_latest_coding_system_non_directory_arg(
     mock_bnf_data_dir,
-    capsys,
 ):
     """Raise FileNotFoundError when the release_dir passed to the data_downloader is invalid."""
 
@@ -137,3 +139,24 @@ def test_import_latest_data_latest_coding_system_non_directory_arg(
     assert str(error.value) == (
         f"BNF CSV directory does not exist or is not a directory: {non_dir_path}"
     )
+
+
+@patch("coding_systems.bnf.import_data.import_release", autospec=True)
+def test_import_latest_data_invalid_release_name(
+    mock_import_release,
+    mock_bnf_data_dir,
+):
+    """Raise BNFReleaseNameError when the BNF release name or filename does not match the format we expect and do not mistake the exception for an already-imported release."""
+    (mock_bnf_data_dir / "unexpected_name.csv").touch()
+
+    with pytest.raises(
+        BNFReleaseNameError,
+        match="Unexpected BNF release name: unexpected_name.csv",
+    ):
+        call_command(
+            "import_latest_data",
+            "bnf",
+            mock_bnf_data_dir,
+        )
+
+    mock_import_release.assert_not_called()

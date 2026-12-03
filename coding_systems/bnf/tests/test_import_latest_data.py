@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 import pytest
 from django.core.management import call_command
+from requests.exceptions import HTTPError, Timeout
 
 from coding_systems.bnf.fetch_data import (
     BNFReleaseNameError,
@@ -153,6 +154,36 @@ def test_import_latest_data_invalid_release_name(
         BNFReleaseNameError,
         match="Unexpected BNF release name: unexpected_name.csv",
     ):
+        call_command(
+            "import_latest_data",
+            "bnf",
+            mock_bnf_data_dir,
+        )
+
+    mock_import_release.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "exception_type, error_message",
+    [
+        pytest.param(HTTPError, "500 Server Error", id="http_error"),
+        pytest.param(Timeout, "Request timed out", id="timeout"),
+    ],
+)
+@patch("coding_systems.bnf.import_data.import_release", autospec=True)
+@patch("coding_systems.bnf.data_downloader.Downloader.download_latest_release")
+def test_import_latest_data_download_failure(
+    mock_download_latest_release,
+    mock_import_release,
+    mock_bnf_data_dir,
+    exception_type,
+    error_message,
+):
+    """Propagate downloader HTTP and timeout errors without calling `import_release`."""
+
+    mock_download_latest_release.side_effect = exception_type(error_message)
+
+    with pytest.raises(exception_type, match=error_message):
         call_command(
             "import_latest_data",
             "bnf",

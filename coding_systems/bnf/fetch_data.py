@@ -45,6 +45,10 @@ from requests.exceptions import RequestException
 log = logging.getLogger(__name__)
 
 
+class BNFReleaseNameError(Exception):
+    """Raised when a BNF release name has an unexpected format."""
+
+
 def fetch_data(csv_directory: Path) -> Path | None:
     """
     Download the latest BNF coding system release CSV from the NHSBSA
@@ -129,7 +133,7 @@ def parse_name(name):
     )
 
     if match is None:
-        raise ValueError(f"Unexpected BNF release name: {name}")
+        raise BNFReleaseNameError(f"Unexpected BNF release name: {name}")
 
     date = match.group(1)
     version = int(match.group(2))

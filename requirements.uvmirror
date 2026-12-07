@@ -29,7 +29,7 @@ colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   pytest
     #   tqdm
-coverage==7.17.4
+coverage==7.18.0
     # via pytest-cov
 crispy-bootstrap4==2026.2
     # via opencodelists
@@ -55,7 +55,7 @@ django==5.2.19
     #   djangorestframework
     #   opencodelists
     #   slippers
-django-anymail==15.2
+django-anymail==15.3
     # via opencodelists
 django-cors-headers==4.9.0
     # via opencodelists
@@ -66,7 +66,7 @@ django-crispy-forms==2.7
 django-debug-toolbar==8.0.0
 django-extensions==4.1
     # via opencodelists
-django-ipware==8.0.0
+django-ipware==9.0.1
     # via django-structlog
 django-structlog==11.0.0
     # via opencodelists
@@ -81,7 +81,7 @@ et-xmlfile==2.0.0
     # via openpyxl
 faker==40.63.0
     # via opencodelists
-filelock==4.3.0
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -93,11 +93,11 @@ googleapis-common-protos==1.76.0
     #   opentelemetry-exporter-otlp-proto-http
 greenlet==3.5.6
     # via playwright
-grpcio==1.85.3
+grpcio==1.85.4
     # via opentelemetry-exporter-otlp-proto-grpc
 gunicorn==27.0.1
     # via opencodelists
-hypothesis==6.170.17
+hypothesis==6.170.24
 identify==2.6.20
     # via pre-commit
 idna==3.20
@@ -108,7 +108,7 @@ iniconfig==2.3.1
     # via pytest
 invoke==3.0.3
     # via paramiko
-lxml==6.1.3
+lxml==6.2.1
     # via opencodelists
 markdown2==2.5.5
     # via opencodelists
@@ -177,14 +177,14 @@ opentelemetry-util-http==0.66b2
     #   opentelemetry-instrumentation-wsgi
 orderedmultidict==1.0.2
     # via furl
-packaging==26.3
+packaging==26.4
     # via
     #   opentelemetry-instrumentation
     #   pytest
     #   virtualenv
 pandas==3.1.1
 paramiko==5.1.0
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via virtualenv
 playwright==1.65.2
     # via pytest-playwright
@@ -213,9 +213,9 @@ pytest-django==4.14.0
 pytest-playwright==0.10.0
 python-dateutil==4.0.0
     # via pandas
-python-discovery==1.9.6
+python-discovery==1.9.8
     # via virtualenv
-python-ipware==4.1.1
+python-ipware==5.0.1
     # via django-ipware
 python-slugify==9.2.0
     # via pytest-playwright
@@ -233,7 +233,7 @@ requests==2.34.2
     #   responses
 responses==0.26.3
 ruff==0.17.6
-sentry-sdk==2.75.0
+sentry-sdk==3.0.1
     # via opencodelists
 six==1.17.0
     # via
@@ -245,7 +245,7 @@ sortedcontainers==2.4.0
     # via hypothesis
 soupsieve==4.1.3
     # via beautifulsoup4
-sqlean-py==3.50.4.5
+sqlean-py==3.54.1.0
     # via opencodelists
 sqlparse==0.6.1
     # via
@@ -283,7 +283,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.15.12
+virtualenv==21.15.14
     # via pre-commit
 whitenoise==6.12.0
     # via opencodelists

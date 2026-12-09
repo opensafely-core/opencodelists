@@ -58,6 +58,10 @@ update-dependencies: upgrade-all && uvmirror
 check-lockfile:
     uv lock --check
 
+# Create or update admin user account
+create-admin username password:
+    uv run manage.py create_user {{ username }} -p {{ password }} --admin
+
 # Run non-functional Python tests, coverage
 test-py *args:
     uv run manage.py collectstatic --no-input && \

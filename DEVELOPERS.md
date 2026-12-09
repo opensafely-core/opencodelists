@@ -161,8 +161,7 @@ If you have configured the Dokku servers in your SSH config, use the configured 
 You can then create a local admin user:
 
 ```sh
-PASSWORD="your_password"
-just manage create_user "$USERNAME" -p "$PASSWORD" --admin
+just manage create-admin [username] [password]
 ```
 
 If something goes wrong, you can restore your previous local database:

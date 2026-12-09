@@ -1,0 +1,30 @@
+---
+name: Create organisation
+about: Request creation of a new OpenCodelists organisation
+title: "Create new organisation: [INSERT NAME]"
+labels: ["create-org"]
+projects: ["opensafely-core/14"]
+type: task
+---
+
+Please fill in the details below for the organisation that you would like us to create.
+
+- **Organisation name**:
+- **Organisation URL**:
+- **URL slug**:
+- **Purpose of adding the organisation to OpenCodelists (optional)**:
+- **OpenCodelists usernames of initial admin members**:
+  - ...
+  -
+- **OpenCodelists usernames of initial non-admin members (optional)**:
+  - ...
+  -
+
+All members will be able to create and review codelists belonging to the
+organisation. Admin members will be able to add new members to the
+organisation.
+
+If you do not choose a URL slug, we will choose one for you based on the
+organisation name. A slug is a short string of lower-case alphanumeric
+characters to describe the page content. They use hyphens, not space
+characters.

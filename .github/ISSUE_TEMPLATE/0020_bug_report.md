@@ -3,7 +3,6 @@ name: Bug report
 about: Let us know about something that's gone wrong
 title: "Bug report: "
 labels: ["bug", "rex-triage"]
-assignees: ""
 ---
 
 # Summary

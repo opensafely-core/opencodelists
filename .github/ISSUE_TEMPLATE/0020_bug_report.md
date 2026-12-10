@@ -2,7 +2,7 @@
 name: Bug report
 about: Let us know about something that's gone wrong
 title: "Bug report: "
-labels: "bug"
+labels: ["bug", "rex-triage"]
 assignees: ""
 ---
 

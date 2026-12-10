@@ -1,9 +1,7 @@
 ---
 name: Internal issue
 about: Create a standard delivery task
-title: ""
 labels: ["rex-triage"]
-assignees: ""
 ---
 
 # Why are we doing this?

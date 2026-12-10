@@ -7,7 +7,7 @@ projects: ["opensafely-core/14"]
 type: task
 ---
 
-Please fill in the details below for the organisation that you would like us to create.
+Please fill in the details below for the organisation that you would like us to create. When the issue is created, you will be subscribed to GitHub notifications when this issue is updated.
 
 - **Organisation name**:
 - **Organisation URL**:

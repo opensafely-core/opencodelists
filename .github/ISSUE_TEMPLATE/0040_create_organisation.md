@@ -28,3 +28,10 @@ If you do not choose a URL slug, we will choose one for you based on the
 organisation name. A slug is a short string of lower-case alphanumeric
 characters to describe the page content. They use hyphens, not space
 characters.
+
+### Instructions for handling this request
+
+- Navigate to https://www.opencodelists.org/admin/opencodelists/organisation/add/
+- Fill in the organisation slug, name, URL, and members according to the above details
+- Click Save
+- Close the issue with a comment linking to the new organisation's page on OpenCodelists

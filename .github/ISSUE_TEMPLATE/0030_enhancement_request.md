@@ -2,7 +2,8 @@
 name: Enhancement request
 about: Let us know about something that could be improved
 title: "Enhancement request: "
-labels: ["enhancement", "rex-triage"]
+labels: ["rex-triage"]
+type: enhancement
 ---
 
 # Summary

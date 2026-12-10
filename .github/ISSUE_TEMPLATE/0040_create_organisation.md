@@ -3,11 +3,10 @@ name: Create organisation
 about: Request creation of a new OpenCodelists organisation
 title: "Create new organisation: [INSERT NAME]"
 labels: ["create-org"]
-projects: ["opensafely-core/14"]
 type: task
 ---
 
-Please fill in the details below for the organisation that you would like us to create.
+Please fill in the details below for the organisation that you would like us to create. When the issue is created, you will be subscribed to GitHub notifications when this issue is updated.
 
 - **Organisation name**:
 - **Organisation URL**:
@@ -20,11 +19,13 @@ Please fill in the details below for the organisation that you would like us to 
   - ...
   -
 
-All members will be able to create and review codelists belonging to the
-organisation. Admin members will be able to add new members to the
-organisation.
+All members will be able to create and review codelists belonging to the organisation. Admin members will be able to add new members to the organisation.
 
-If you do not choose a URL slug, we will choose one for you based on the
-organisation name. A slug is a short string of lower-case alphanumeric
-characters to describe the page content. They use hyphens, not space
-characters.
+If you do not choose a URL slug, we will choose one for you based on the organisation name. A slug is a short string of lower-case alphanumeric characters to describe the page content. They use hyphens, not space characters.
+
+### Instructions for handling this request
+
+- Navigate to https://www.opencodelists.org/admin/opencodelists/organisation/add/
+- Fill in the organisation slug, name, URL, and members according to the above details
+- Click Save
+- Close the issue with a comment linking to the new organisation's page on OpenCodelists

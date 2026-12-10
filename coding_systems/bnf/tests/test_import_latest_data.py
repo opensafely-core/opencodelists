@@ -5,7 +5,7 @@ import pytest
 from django.core.management import call_command
 from requests.exceptions import HTTPError, Timeout
 
-from coding_systems.bnf.fetch_data import (
+from coding_systems.bnf.data_downloader import (
     BNFReleaseNameError,
 )
 from coding_systems.versioning.models import CodingSystemRelease, ReleaseState

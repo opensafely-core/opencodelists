@@ -1,7 +1,7 @@
 ---
 name: Bug report
 about: Let us know about something that's gone wrong
-title: "Bug report: "
+title: "Bug: "
 labels: ["rex-triage"]
 type: bug
 ---

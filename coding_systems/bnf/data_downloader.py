@@ -20,12 +20,12 @@ class Downloader:
     def __init__(self, release_dir):
         self.release_dir = Path(release_dir)
 
-    def download_latest_release(self):
+    def download_latest_release(self, check_imported=True):
         """Return the latest BNF CSV path and its import metadata.
 
         Download the CSV if it is not already available locally.
         If the latest CSV exists locally and its release has already
-        been imported, raise ValueError as expected by `import_latest_data`.
+        been imported, raise ValueError as expected by `import_latest_data`, when called with `check_imported=True`.
         """
         if not self.release_dir.is_dir():
             raise FileNotFoundError(
@@ -54,14 +54,17 @@ class Downloader:
                     "Latest BNF release CSV file already exists locally: %s",
                     csv_path,
                 )
-                # Check if we have already imported the latest coding system release.
-                # If we have raise the error expected by `import_latest_data`
-                if CodingSystemRelease.objects.filter(
-                    coding_system="bnf",
-                    release_name=import_metadata["release_name"],
-                    valid_from=import_metadata["valid_from"],
-                    state=ReleaseState.READY,
-                ).exists():
+                # For `import_latest_data` management command, raise the expected error
+                # if we've already imported the latest coding system release.
+                if (
+                    check_imported
+                    and CodingSystemRelease.objects.filter(
+                        coding_system="bnf",
+                        release_name=import_metadata["release_name"],
+                        valid_from=import_metadata["valid_from"],
+                        state=ReleaseState.READY,
+                    ).exists()
+                ):
                     raise ValueError("Latest release already imported")
 
                 return csv_path, import_metadata

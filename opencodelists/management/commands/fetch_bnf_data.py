@@ -1,12 +1,10 @@
-from pathlib import Path
-
 from django.core.management import BaseCommand
 
-from coding_systems.bnf.fetch_data import fetch_data
+from coding_systems.bnf.data_downloader import Downloader
 
 
 class Command(BaseCommand):
-    help = "Fetch the latest BNF coding system CSV from the NHSBSA ODP API."
+    help = "Fetch the latest BNF coding system release CSV from the NHSBSA ODP API."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -15,13 +13,5 @@ class Command(BaseCommand):
         )
 
     def handle(self, csv_directory, **kwargs):
-        csv_download_path = fetch_data(Path(csv_directory))
-
-        if csv_download_path is None:
-            self.stdout.write(
-                "We already have the latest BNF coding system release CSV. No further action needed."
-            )
-        else:
-            self.stdout.write(
-                f"Downloaded new BNF coding system release CSV to {csv_download_path}"
-            )
+        downloader = Downloader(csv_directory)
+        downloader.download_latest_release(check_imported=False)

@@ -2,7 +2,7 @@
 name: Create organisation
 about: Request creation of a new OpenCodelists organisation
 title: "Create new organisation: [INSERT NAME]"
-labels: ["create-org"]
+labels: ["create-org", "rex-triage"]
 type: task
 ---
 

@@ -7,7 +7,7 @@
 {% block content %}
   <header class="grid gap-y-4 mb-8 border-b border-b-slate-300 py-8">
     <h1 class="max-w-prose text-2xl font-bold tracking-tight wrap-break-word text-slate-900 md:text-4xl">
-      Hello, {{ user.name }}
+      Your codelists
     </h1>
 
     <a href="{% url 'user-create-codelist' user.username %}" class="flex w-fit justify-center cursor-pointer rounded-md bg-green-700 px-5 py-3 text-base/tight font-semibold text-white shadow-xs transition-colors hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
@@ -20,7 +20,6 @@
   <section class="pb-24">
     <div class="container">
       {% if all_codelists %}
-        <h2 class="text-2xl/tight font-bold text-slate-900">Your codelists</h2>
         <div class="mt-6 max-w-xl grid gap-y-1">
           <label class="font-bold w-fit cursor-pointer" for="codelist-search">Search codelists by name, owner, or coding system</label>
           <input

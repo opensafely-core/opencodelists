@@ -6,7 +6,15 @@ labels: ["create-org", "rex-triage"]
 type: task
 ---
 
-Please fill in the details below for the organisation that you would like us to create. When the issue is created, you will be subscribed to GitHub notifications for this issue.
+Complete this form to request a new opencodelists.org organisation. An
+organisation can own codelists and enable codelist review processes.  All
+members will be able to create, review, and publish codelists belonging to the
+organisation. Admin members will be able to add new members to the
+organisation.
+
+Please fill in the details below for the organisation that you would like us to
+create. When the issue is created, you will be subscribed to GitHub
+notifications for this issue.
 
 - **Organisation name**:
 - **Organisation URL (optional)**:
@@ -19,7 +27,6 @@ Please fill in the details below for the organisation that you would like us to 
   - ...
   -
 
-All members will be able to create and review codelists belonging to the organisation. Admin members will be able to add new members to the organisation.
 
 The Organisation URL refers to an existing web page for the institution, organisation, or group that the OpenCodelists organisation is for. For organisations specific to an OpenSAFELY project, you can use the URL for the project page on the OpenSAFELY website. If you do not provide a URL we will use the URL of the GitHub issue.
 

@@ -1,3 +1,52 @@
+"""Download the latest BNF coding system release from the NHSBSA Open Data Portal (ODP) API.
+
+This module handles downloading the latest release CSV from the ODP API, and deriving the metadata required to import it into OpenCodelists.
+
+It is used by the following Django management commands:
+- `fetch_bnf_data`, to download the latest release CSV without importing it
+-  `import_latest_data` to download and then import the latest release CSV
+
+The `import_data.py` module handles importing the associated metadata
+into the core database and loading the release data into a newly-created
+coding system release database.
+
+In this module, `release_dir` is the directory containing existing BNF release CSVs and the destination for newly-downloaded CSVs.
+
+The Downloader:
+
+1. finds the latest BNF release CSV stored locally;
+2. fetches the current year's release metadata from the NHSBSA ODP API;
+3. compares the latest local and ODP releases; and
+4. downloads the latest CSV when the local data is missing or out of date.
+
+When used by `import_latest_data`, the Downloader also checks whether the latest release has already been imported for the corresponding existing local CSV.
+This allows a previously-downloaded CSV to be reused if it hasn't been imported, or raise if it has so that we don't re-import it.
+
+When used by `fetch_bnf_data`, this import-state check is disabled.
+
+The Downloader only fetches the latest available release; it does not
+download any intervening releases.
+
+To download the latest release CSV, run:
+
+`dokku run opencodelists python manage.py fetch_bnf_data /coding_system_data_block_storage/data/bnf/`
+
+To download and import the latest release CSV, run:
+
+`dokku run opencodelists python manage.py import_latest_data /coding_system_data_block_storage/data/bnf/`
+
+BNF release information is available from the NHSBSA ODP:
+
+- Current Year dataset:
+  https://opendata.nhsbsa.net/dataset/bnf-code-information-current-year
+- Historic dataset:
+  https://opendata.nhsbsa.net/dataset/bnf-code-information-historic
+
+The Current Year dataset has previously retained releases from earlier
+calendar years. The Historic dataset contains archived BNF releases.
+
+"""
+
 import logging
 import re
 from datetime import datetime
@@ -24,8 +73,10 @@ class Downloader:
         """Return the latest BNF CSV path and its import metadata.
 
         Download the CSV if it is not already available locally.
-        If the latest CSV exists locally and its release has already
-        been imported, raise ValueError as expected by `import_latest_data`, when called with `check_imported=True`.
+
+        If `check_imported=True`, raise a `ValueError` when the latest CSV exists locally and its release has already been imported, as expected by `import_latest_data`.
+
+        If `check_imported=False`, fetch the latest release CSV without checking if it's been imported.
         """
         if not self.release_dir.is_dir():
             raise FileNotFoundError(
@@ -42,7 +93,7 @@ class Downloader:
 
         download_metadata, import_metadata = self._get_download_and_import_metadata()
 
-        # Check whether the latest local CSV we have matches the latest available ODP release.
+        # Check whether the latest local CSV matches the latest ODP release.
         if csv_path is not None:
             csv_date, csv_version = parse_name(csv_path.name)
 
@@ -180,8 +231,7 @@ def parse_name(name):
 
 def get_release_metadata():
     """
-    Get metadata for all BNF coding system releases published in the
-    current calendar year (Jan to Dec) from the NHSBSA ODP API.
+    Get metadata for all BNF coding system releases published in the NHSBSA ODP Current Year dataset.
 
     Returns a dict containing deserialized ODP API response data.
     """

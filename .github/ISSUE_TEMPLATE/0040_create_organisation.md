@@ -6,7 +6,7 @@ labels: ["create-org", "rex-triage"]
 type: task
 ---
 
-Please fill in the details below for the organisation that you would like us to create. When the issue is created, you will be subscribed to GitHub notifications when this issue is updated.
+Please fill in the details below for the organisation that you would like us to create. When the issue is created, you will be subscribed to GitHub notifications for this issue.
 
 - **Organisation name**:
 - **Organisation URL (optional)**:

@@ -10,7 +10,7 @@ Please fill in the details below for the organisation that you would like us to 
 
 - **Organisation name**:
 - **Organisation URL**:
-- **URL slug**:
+- **Desired URL slug (optional, for use on OpenCodelists)**:
 - **Purpose of adding the organisation to OpenCodelists (optional)**:
 - **OpenCodelists usernames of initial admin members**:
   - ...
@@ -21,7 +21,7 @@ Please fill in the details below for the organisation that you would like us to 
 
 All members will be able to create and review codelists belonging to the organisation. Admin members will be able to add new members to the organisation.
 
-If you do not choose a URL slug, we will choose one for you based on the organisation name. A slug is a short string of lower-case alphanumeric characters to describe the page content. They use hyphens, not space characters. For example, the slug for the Bennett Institute is `bennett-institute`.
+If you do not choose an OpenCodelists URL slug, we will choose one for you based on the organisation name. A slug is a short string of lower-case alphanumeric characters to describe the page content. They use hyphens, not space characters. For example, the slug for the Bennett Institute is `bennett-institute`.
 
 ### Instructions for handling this request
 

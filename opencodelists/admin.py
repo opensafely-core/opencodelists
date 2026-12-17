@@ -109,6 +109,33 @@ class OrganisationAdmin(admin.ModelAdmin):
         return obj.users.count()
 
 
+@admin.register(CodelistVersion)
+class CodelistVersionAdmin(admin.ModelAdmin):
+    list_display = [
+        "hash",
+        "tag",
+        "organisation",
+        "author",
+        "coding_system_release__coding_system",
+        "coding_system_release",
+        "codelist",
+        "updated_at",
+        "created_at",
+    ]
+    list_per_page = 20
+    list_filter = ["author"]
+    list_editable = ["tag"]
+    fields = ["hash", "tag", "codelist", "author", "status"]
+    readonly_fields = ["hash", "codelist", "author", "status"]
+
+    # Disable the object add and delete workflows
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
 TokenAdmin.list_display = ["user", "created"]
 TokenAdmin.fields = ["user", "created"]
 TokenAdmin.readonly_fields = ["created"]

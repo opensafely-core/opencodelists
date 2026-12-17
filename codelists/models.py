@@ -334,7 +334,7 @@ class CodelistVersion(models.Model):
         on_delete=models.CASCADE,
         null=True,
     )
-    tag = models.CharField(max_length=12, null=True)
+    tag = models.CharField(max_length=12, null=True, blank=True)
     csv_data = models.TextField(verbose_name="CSV data", null=True)
 
     cached_csv_data = models.JSONField(default=dict)

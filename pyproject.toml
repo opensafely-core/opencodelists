@@ -33,7 +33,8 @@ dependencies = [
     "opentelemetry-sdk",
     # pinned to mimmum version for security patch (https://github.com/opensafely-core/opencodelists/commit/99374a6aee474e6873f41f0fb2af766b9a8da61d)
     "requests>=2.32.4",
-    "sentry-sdk",
+    # Pinned as it has breaking changes that we need change for before upgrade.
+    "sentry-sdk<3.0.0",
     "slippers",
     "sqlean-py",
     "structlog",

@@ -7,7 +7,7 @@ asgiref==3.13.0
     #   django
     #   django-cors-headers
     #   django-structlog
-bcrypt==5.0.0
+bcrypt==5.1.0
     # via paramiko
 beautifulsoup4==4.15.0
     # via opencodelists
@@ -29,17 +29,17 @@ colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   pytest
     #   tqdm
-coverage==7.17.4
+coverage==7.18.0
     # via pytest-cov
 crispy-bootstrap4==2026.2
     # via opencodelists
-cryptography==50.0.2
+cryptography==51.0.1
     # via paramiko
-distlib==0.4.4
+distlib==0.4.5
     # via virtualenv
 dj-database-url==3.1.2
     # via opencodelists
-django==5.2.19
+django==5.2.20
     # via
     #   crispy-bootstrap4
     #   dj-database-url
@@ -55,7 +55,7 @@ django==5.2.19
     #   djangorestframework
     #   opencodelists
     #   slippers
-django-anymail==15.2
+django-anymail==15.3
     # via opencodelists
 django-cors-headers==4.9.0
     # via opencodelists
@@ -63,10 +63,10 @@ django-crispy-forms==2.7
     # via
     #   crispy-bootstrap4
     #   opencodelists
-django-debug-toolbar==8.0.0
+django-debug-toolbar==9.0.0
 django-extensions==4.1
     # via opencodelists
-django-ipware==8.0.0
+django-ipware==9.0.1
     # via django-structlog
 django-structlog==11.0.0
     # via opencodelists
@@ -79,9 +79,9 @@ djangorestframework==3.18.3
 djhtml==3.0.11
 et-xmlfile==2.0.0
     # via openpyxl
-faker==40.63.0
+faker==40.69.0
     # via opencodelists
-filelock==4.3.0
+filelock==4.4.2
     # via
     #   python-discovery
     #   virtualenv
@@ -93,14 +93,14 @@ googleapis-common-protos==1.76.0
     #   opentelemetry-exporter-otlp-proto-http
 greenlet==3.5.6
     # via playwright
-grpcio==1.85.3
+grpcio==1.86.0
     # via opentelemetry-exporter-otlp-proto-grpc
 gunicorn==27.0.1
     # via opencodelists
-hypothesis==6.170.17
+hypothesis==6.170.40
 identify==2.6.20
     # via pre-commit
-idna==3.20
+idna==3.21
     # via
     #   django-anymail
     #   requests
@@ -108,9 +108,9 @@ iniconfig==2.3.1
     # via pytest
 invoke==3.0.3
     # via paramiko
-lxml==6.1.3
+lxml==6.2.1
     # via opencodelists
-markdown2==2.5.5
+markdown2==2.5.6
     # via opencodelists
 nh3==0.3.8
     # via opencodelists
@@ -120,7 +120,7 @@ numpy==2.5.5
     # via pandas
 openpyxl==3.1.5
     # via opencodelists
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.1
     # via
     #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-grpc
@@ -130,70 +130,70 @@ opentelemetry-api==1.45.2
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-http-transport==0.67b1
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp==1.45.2
+opentelemetry-exporter-otlp==1.46.1
     # via opencodelists
-opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-common==0.67b1
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.46.1
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-grpc==1.45.2
+opentelemetry-exporter-otlp-proto-grpc==1.46.1
     # via opentelemetry-exporter-otlp
-opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.46.1
     # via opentelemetry-exporter-otlp
-opentelemetry-instrumentation==0.66b2
+opentelemetry-instrumentation==0.67b1
     # via
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-wsgi
-opentelemetry-instrumentation-django==0.66b2
+opentelemetry-instrumentation-django==0.67b1
     # via opencodelists
-opentelemetry-instrumentation-wsgi==0.66b2
+opentelemetry-instrumentation-wsgi==0.67b1
     # via opentelemetry-instrumentation-django
-opentelemetry-proto==1.45.2
+opentelemetry-proto==1.46.1
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.45.2
+opentelemetry-sdk==1.46.1
     # via
     #   opencodelists
     #   opentelemetry-exporter-otlp-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-semantic-conventions==0.66b2
+opentelemetry-semantic-conventions==0.67b1
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
-opentelemetry-util-http==0.66b2
+opentelemetry-util-http==0.67b1
     # via
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-wsgi
 orderedmultidict==1.0.2
     # via furl
-packaging==26.3
+packaging==26.4
     # via
     #   opentelemetry-instrumentation
     #   pytest
     #   virtualenv
-pandas==3.1.1
+pandas==3.1.2
 paramiko==5.1.0
-platformdirs==4.14.8
+platformdirs==4.14.10
     # via virtualenv
-playwright==1.65.2
+playwright==1.65.3
     # via pytest-playwright
 pluggy==1.7.0
     # via
     #   pytest
     #   pytest-cov
 pre-commit==4.7.0
-protobuf==7.36.2
+protobuf==7.37.0
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
@@ -213,11 +213,11 @@ pytest-django==4.14.0
 pytest-playwright==0.10.0
 python-dateutil==4.0.0
     # via pandas
-python-discovery==1.9.6
+python-discovery==1.9.11
     # via virtualenv
-python-ipware==4.1.1
+python-ipware==5.0.1
     # via django-ipware
-python-slugify==9.2.0
+python-slugify==9.2.1
     # via pytest-playwright
 pyyaml==6.0.4
     # via
@@ -232,20 +232,20 @@ requests==2.34.2
     #   opentelemetry-exporter-otlp-proto-http
     #   responses
 responses==0.26.3
-ruff==0.17.6
-sentry-sdk==2.75.0
+ruff==0.17.7
+sentry-sdk==2.78.0
     # via opencodelists
 six==1.17.0
     # via
     #   furl
     #   orderedmultidict
-slippers==0.7.1
+slippers==0.8.0
     # via opencodelists
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==4.1.3
+soupsieve==4.1.4
     # via beautifulsoup4
-sqlean-py==3.50.4.5
+sqlean-py==3.55.0
     # via opencodelists
 sqlparse==0.6.1
     # via
@@ -283,7 +283,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.15.12
+virtualenv==21.17.2
     # via pre-commit
 whitenoise==6.12.0
     # via opencodelists

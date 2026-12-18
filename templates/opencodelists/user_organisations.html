@@ -5,15 +5,10 @@
 {% block title_extra %}: {{ user.name }} organisations{% endblock %}
 
 {% block content %}
-  <br />
-  <h3>Hello, {{ user.name }}</h3>
-  <br />
+  <h1>Your organisations</h1>
 
-  <h4>Your organisations</h4>
-  <br />
   {% for organisation in organisations %}
-    <h5>{{ organisation.name }}</h5>
-
+    <h2 class="h4">{{ organisation.name }}</h2>
     <ul>
       <li><a href="{% url 'codelists:organisation_published' organisation.slug %}">Published codelists owned by {{ organisation.name }}</a></li>
       <li><a href="{% url 'codelists:organisation_review' organisation.slug %}">Codelists under review</a></li>

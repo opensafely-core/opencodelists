@@ -5,15 +5,10 @@
 {% block title_extra %}: {{ user.name }} organisations{% endblock %}
 
 {% block content %}
-  <br />
-  <h3>Hello, {{ user.name }}</h3>
-  <br />
+  <h1 class="pb-4">Your organisations</h1>
 
-  <h4>Your organisations</h4>
-  <br />
   {% for organisation in organisations %}
-    <h5>{{ organisation.name }}</h5>
-
+    <h2 class="h4">{{ organisation.name }}</h2>
     <ul>
       <li><a href="{% url 'codelists:organisation_published' organisation.slug %}">Published codelists owned by {{ organisation.name }}</a></li>
       <li><a href="{% url 'codelists:organisation_review' organisation.slug %}">Codelists under review</a></li>
@@ -22,5 +17,10 @@
       {% endif %}
     </ul>
   {% endfor %}
+
+  <h2 class="pt-4">Request new organisation</h2>
+  <p>If you would like to request a new OpenCodelists organisation and have a GitHub account,
+    <a href="https://github.com/opensafely-core/opencodelists/issues/new?template=0040_create_organisation.md">raise an issue in the issue tracker on GitHub</a>.</p>
+  <p>If you do not have a GitHub account, see the <a href="{% url 'contact' %}">contact page</a> for other ways of contacting us.</p>
 
 {% endblock %}

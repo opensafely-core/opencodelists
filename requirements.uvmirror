@@ -81,7 +81,7 @@ et-xmlfile==2.0.0
     # via openpyxl
 faker==40.69.0
     # via opencodelists
-filelock==4.4.2
+filelock==4.5.3
     # via
     #   python-discovery
     #   virtualenv
@@ -97,10 +97,10 @@ grpcio==1.86.0
     # via opentelemetry-exporter-otlp-proto-grpc
 gunicorn==27.0.1
     # via opencodelists
-hypothesis==6.170.40
+hypothesis==6.173.3
 identify==2.6.20
     # via pre-commit
-idna==3.21
+idna==3.22
     # via
     #   django-anymail
     #   requests
@@ -184,9 +184,9 @@ packaging==26.4
     #   virtualenv
 pandas==3.1.2
 paramiko==5.1.0
-platformdirs==4.14.10
+platformdirs==4.15.0
     # via virtualenv
-playwright==1.65.3
+playwright==1.66.0
     # via pytest-playwright
 pluggy==1.7.0
     # via
@@ -213,7 +213,7 @@ pytest-django==4.14.0
 pytest-playwright==0.10.0
 python-dateutil==4.0.0
     # via pandas
-python-discovery==1.9.11
+python-discovery==1.9.13
     # via virtualenv
 python-ipware==5.0.1
     # via django-ipware
@@ -243,7 +243,7 @@ slippers==0.8.0
     # via opencodelists
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==4.1.4
+soupsieve==4.1.5
     # via beautifulsoup4
 sqlean-py==3.55.0
     # via opencodelists
@@ -283,7 +283,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   sentry-sdk
-virtualenv==21.17.2
+virtualenv==21.17.5
     # via pre-commit
 whitenoise==6.12.0
     # via opencodelists

@@ -12,6 +12,9 @@ set -euo pipefail
 # 2 months.  We run it weekly, expecting it to "fail" because it already has the
 # latest release.
 
+# For BNF, it is run every Thursday. New BNF data is released monthly,
+# so most weekly runs are expected to find no new release to import.
+
 # Updates to coding systems require restarting the dokku app, so this job is
 # not dokku-managed
 

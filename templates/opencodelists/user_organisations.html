@@ -1,26 +1,49 @@
-{% extends 'base.html' %}
+{% extends 'base-tw.html' %}
 
-{% load crispy_forms_tags %}
-
-{% block title_extra %}: {{ user.name }} organisations{% endblock %}
+{% block title_extra %}
+  Your organisations
+{% endblock %}
 
 {% block content %}
-  <h1 class="pb-4">Your organisations</h1>
+  <header class="mb-8 border-b border-b-slate-300 pt-8 pb-4">
+    <h1 class="max-w-prose text-2xl/tight font-bold wrap-break-word text-slate-900 lg:text-4xl/tight tracking-tight">Your organisations</h1>
+  </header>
 
-  {% for organisation in organisations %}
-    <h2 class="h4">{{ organisation.name }}</h2>
-    <ul>
-      <li><a href="{% url 'codelists:organisation_published' organisation.slug %}">Published codelists owned by {{ organisation.name }}</a></li>
-      <li><a href="{% url 'codelists:organisation_review' organisation.slug %}">Codelists under review</a></li>
-      {% if organisation.slug in admin_organisations %}
-        <li><a href="{% url 'organisation_members' organisation.slug %}">{{ organisation.name }} Users</a></li>
-      {% endif %}
-    </ul>
-  {% endfor %}
+  <section class="grid xl:grid-cols-2 gap-8">
+    {% for organisation in organisations %}
+      <div class="bg-white shadow-sm">
+        <h2 class="text-xl/tight font-semibold text-slate-900 px-4 pt-4 pb-2 sm:px-6 grid grid-rows-2 gap-y-2 tracking-tight">
+          {{ organisation.name }}
+          <code class="text-slate-700 text-sm font-normal tracking-wide">{{organisation.slug }}</code>
+        </h2>
 
-  <h2 class="pt-4">Request new organisation</h2>
-  <p>If you would like to request a new OpenCodelists organisation and have a GitHub account,
-    <a href="https://github.com/opensafely-core/opencodelists/issues/new?template=0040_create_organisation.md">raise an issue in the issue tracker on GitHub</a>.</p>
-  <p>If you do not have a GitHub account, see the <a href="{% url 'contact' %}">contact page</a> for other ways of contacting us.</p>
+        <ul class="divide-y divide-slate-200 border-t border-t-slate-200" role="list">
+          <li>
+            <a class="link block transition-colors duration-200 px-4 py-3 wrap-break-word hover:bg-blue-50 focus:bg-blue-50 focus:outline-hidden focus:ring-2 focus:ring-inset sm:px-6" href="{% url 'codelists:organisation_published' organisation.slug %}">Published codelists</a>
+          </li>
+          <li>
+            <a class="link block transition-colors duration-200 px-4 py-3 wrap-break-word hover:bg-blue-50 focus:bg-blue-50 focus:outline-hidden focus:ring-2 focus:ring-inset sm:px-6" href="{% url 'codelists:organisation_review' organisation.slug %}">Codelists under review</a>
+          </li>
+          {% if organisation.slug in admin_organisations %}
+            <li>
+              <a class="link block transition-colors duration-200 px-4 py-3 wrap-break-word hover:bg-blue-50 focus:bg-blue-50 focus:outline-hidden focus:ring-2 focus:ring-inset sm:px-6" href="{% url 'organisation_members' organisation.slug %}">{{ organisation.name }} users</a>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    {% endfor %}
+  </section>
 
+  <section class="col-span-3 mb-24 pt-9 mt-12 border-t border-t-slate-300">
+    <div class="prose prose-lg">
+      <h2>Request new organisation</h2>
+      <p>
+        If you would like to request a new OpenCodelists organisation and have a GitHub account,
+        <a class="link" href="https://github.com/opensafely-core/opencodelists/issues/new?template=0040_create_organisation.md">raise an issue in the issue tracker on GitHub</a>.
+      </p>
+      <p>
+        If you do not have a GitHub account, see the <a class="link" href="{% url 'contact' %}">contact page</a> for other ways of contacting us.
+      </p>
+    </div>
+  </section>
 {% endblock %}

@@ -250,23 +250,41 @@ def test_download_latest_release_invalid_release_name(mock_bnf_data_dir):
         ),
     ],
 )
+@pytest.mark.parametrize(
+    "failing_url, exception_str",
+    [
+        pytest.param(
+            ODP_URL,
+            "Failed to fetch the current year's BNF release metadata from ODP",
+            id="metadata_request",
+        ),
+        pytest.param(
+            SEPTEMBER_RELEASE_INFO["url"],
+            "Failed to download the latest BNF release CSV from ODP",
+            id="csv_download_request",
+        ),
+    ],
+)
 @responses.activate
-def test_download_latest_release_csv_download_failure(
+def test_download_latest_release_failure(
     mocked_odp_response_data,
     mock_bnf_data_dir,
     exception,
     response_kwargs,
+    failing_url,
+    exception_str,
 ):
-    """Propagate HTTP and timeout errors when downloading the latest CSV."""
+    """Propagate HTTP and timeout errors when fetching metadata or downloading the CSV."""
+
+    if failing_url == SEPTEMBER_RELEASE_INFO["url"]:
+        responses.get(
+            ODP_URL,
+            json=mocked_odp_response_data,
+            status=200,
+        )
 
     responses.get(
-        ODP_URL,
-        json=mocked_odp_response_data,
-        status=200,
-    )
-
-    responses.get(
-        SEPTEMBER_RELEASE_INFO["url"],
+        failing_url,
         **response_kwargs,
     )
 
@@ -275,10 +293,7 @@ def test_download_latest_release_csv_download_failure(
     with pytest.raises(exception) as exc_info:
         downloader.download_latest_release()
 
-    assert (
-        "Failed to download the latest BNF release CSV from ODP"
-        in exc_info.value.__notes__
-    )
+    assert exception_str in exc_info.value.__notes__
 
     assert not (mock_bnf_data_dir / "bnf_code_current_202609_version_90.csv").exists()
 
@@ -302,6 +317,104 @@ def test_get_latest_release_metadata(mocked_odp_response_data, mock_bnf_data_dir
         "valid_from": date(2026, 9, 1),
         "import_ref": "bnf_code_current_202609_version_90.csv",
     }
+
+
+@pytest.mark.parametrize(
+    "exception, response_kwargs",
+    [
+        pytest.param(
+            HTTPError,
+            {"status": 500},
+            id="http_error",
+        ),
+        pytest.param(
+            Timeout,
+            {"body": Timeout("Request timed out")},
+            id="timeout",
+        ),
+    ],
+)
+@responses.activate
+def test_get_latest_release_metadata_failure(
+    mocked_odp_response_data, mock_bnf_data_dir, exception, response_kwargs
+):
+    """Propagate HTTP and timeout errors when fetching metadata for the latest BNF release."""
+
+    responses.get(
+        ODP_URL,
+        **response_kwargs,
+    )
+
+    downloader = Downloader(mock_bnf_data_dir)
+
+    with pytest.raises(exception) as exc_info:
+        downloader.get_latest_release_metadata()
+
+    assert (
+        "Failed to fetch the current year's BNF release metadata from ODP"
+        in exc_info.value.__notes__
+    )
+
+
+@responses.activate
+def test_download_csv_success(mock_bnf_data_dir):
+    """Download the latest release CSV and return it's Path."""
+    responses.get(
+        SEPTEMBER_RELEASE_INFO["url"],
+        body=CSV_FILE.encode("utf-8"),
+        status=200,
+    )
+
+    downloader = Downloader(mock_bnf_data_dir)
+    download_path = downloader._download_csv(
+        SEPTEMBER_RELEASE_INFO["date"],
+        SEPTEMBER_RELEASE_INFO["version"],
+        SEPTEMBER_RELEASE_INFO["url"],
+    )
+
+    assert download_path == (
+        mock_bnf_data_dir / "bnf_code_current_202609_version_90.csv"
+    )
+    assert len(responses.calls) == 1
+    assert download_path.read_text() == CSV_FILE
+
+
+@pytest.mark.parametrize(
+    "exception, response_kwargs",
+    [
+        pytest.param(
+            HTTPError,
+            {"status": 500},
+            id="http_error",
+        ),
+        pytest.param(
+            Timeout,
+            {"body": Timeout("Request timed out")},
+            id="timeout",
+        ),
+    ],
+)
+@responses.activate
+def test_download_csv_failure(mock_bnf_data_dir, exception, response_kwargs):
+    """Raise HTTP and timeout errors when downloading a release CSV."""
+    responses.get(
+        SEPTEMBER_RELEASE_INFO["url"],
+        **response_kwargs,
+    )
+
+    downloader = Downloader(mock_bnf_data_dir)
+
+    with pytest.raises(exception) as exc_info:
+        downloader._download_csv(
+            SEPTEMBER_RELEASE_INFO["date"],
+            SEPTEMBER_RELEASE_INFO["version"],
+            SEPTEMBER_RELEASE_INFO["url"],
+        )
+
+    assert (
+        "Failed to download the latest BNF release CSV from ODP"
+        in exc_info.value.__notes__
+    )
 
 
 @pytest.mark.parametrize(

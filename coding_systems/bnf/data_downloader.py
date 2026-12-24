@@ -22,6 +22,9 @@ The Downloader:
 When used by `import_latest_data`, the Downloader also checks whether the latest release has already been imported for the corresponding existing local CSV.
 This allows a previously-downloaded CSV to be reused if it hasn't been imported, or raise if it has so that we don't re-import it.
 
+A missing CSV for an already-imported release is unexpected and
+warrants further investigation, so a `BNFReleaseFileMissingError` is raised.
+
 When used by `fetch_bnf_data`, this import-state check is disabled.
 
 The Downloader only fetches the latest available release; it does not
@@ -65,6 +68,10 @@ class BNFReleaseNameError(Exception):
     """Raised when a BNF release name has an unexpected format."""
 
 
+class BNFReleaseFileMissingError(Exception):
+    """Raised when a BNF release has already been imported, but its CSV file is missing."""
+
+
 class Downloader:
     def __init__(self, release_dir):
         self.release_dir = Path(release_dir)
@@ -74,7 +81,11 @@ class Downloader:
 
         Download the CSV if it is not already available locally.
 
-        If `check_imported=True`, raise a `ValueError` when the latest CSV exists locally and its release has already been imported, as expected by `import_latest_data`.
+        If `check_imported=True` and the latest release has already been imported:
+        - Raise `ValueError` if its CSV exists locally, as expected by
+        `import_latest_data`.
+        - Raise `BNFReleaseFileMissingError` if its CSV is missing,
+        as this is unexpected and warrants investigation.
 
         If `check_imported=False`, fetch the latest release CSV without checking if it's been imported.
         """
@@ -93,32 +104,37 @@ class Downloader:
 
         download_metadata, import_metadata = self._get_download_and_import_metadata()
 
-        # Check whether the latest local CSV matches the latest ODP release.
-        if csv_path is not None:
-            csv_date, csv_version = parse_name(csv_path.name)
+        # Check whether we have the latest release CSV file locally.
+        csv_exists = csv_path is not None and parse_name(csv_path.name) == (
+            download_metadata["date"],
+            download_metadata["version"],
+        )
 
-            if (
-                csv_date == download_metadata["date"]
-                and csv_version == download_metadata["version"]
-            ):
-                log.info(
-                    "Latest BNF release CSV file already exists locally: %s",
-                    csv_path,
+        # For `import_latest_data` management command, raise an error
+        # if we don't have the latest CSV locally but have already
+        # imported the latest release, or raise the expected ValueError
+        # if we've got a CSV and have imported the latest release.
+        if (
+            check_imported
+            and CodingSystemRelease.objects.filter(
+                coding_system="bnf",
+                release_name=import_metadata["release_name"],
+                valid_from=import_metadata["valid_from"],
+                state=ReleaseState.READY,
+            ).exists()
+        ):
+            if not csv_exists:
+                raise BNFReleaseFileMissingError(
+                    f"BNF release {import_metadata['release_name']} has already been imported, but its CSV is missing from {self.release_dir}"
                 )
-                # For `import_latest_data` management command, raise the expected error
-                # if we've already imported the latest coding system release.
-                if (
-                    check_imported
-                    and CodingSystemRelease.objects.filter(
-                        coding_system="bnf",
-                        release_name=import_metadata["release_name"],
-                        valid_from=import_metadata["valid_from"],
-                        state=ReleaseState.READY,
-                    ).exists()
-                ):
-                    raise ValueError("Latest release already imported")
+            raise ValueError("Latest release already imported")
 
-                return csv_path, import_metadata
+        if csv_exists:
+            log.info(
+                "Latest BNF release CSV file already exists locally: %s",
+                csv_path,
+            )
+            return csv_path, import_metadata
 
         log.info("New BNF release available: %s.", download_metadata["name"])
         release_csv_path = self._download_csv(

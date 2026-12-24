@@ -5,6 +5,7 @@ import responses
 from requests.exceptions import HTTPError, Timeout
 
 from coding_systems.bnf.data_downloader import (
+    BNFReleaseFileMissingError,
     BNFReleaseNameError,
     Downloader,
     get_release_metadata,
@@ -75,6 +76,7 @@ def mocked_odp_response_data():
     }
 
 
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "existing_csvs",
     [
@@ -218,6 +220,38 @@ def test_download_latest_release_handles_csv_and_release_record_already_exist(
     assert len(responses.calls) == 1
 
 
+@pytest.mark.django_db
+@responses.activate
+def test_download_latest_release_handles_csv_missing_release_record_already_exists(
+    mocked_odp_response_data,
+    mock_bnf_data_dir,
+):
+    """Raise a BNFReleaseFileMissingError when the latest release has been imported, but the corresponding CSV file does not exist."""
+
+    responses.get(
+        ODP_URL,
+        json=mocked_odp_response_data,
+        status=200,
+    )
+
+    CodingSystemRelease.objects.create(
+        coding_system="bnf",
+        release_name="90 (2026-09-01)",
+        valid_from=date(2026, 9, 1),
+        state=ReleaseState.READY,
+    )
+
+    downloader = Downloader(mock_bnf_data_dir)
+
+    with pytest.raises(
+        BNFReleaseFileMissingError,
+        match="has already been imported, but its CSV is missing",
+    ):
+        downloader.download_latest_release()
+
+    assert len(responses.calls) == 1
+
+
 @responses.activate
 def test_download_latest_release_invalid_release_name(mock_bnf_data_dir):
     """Raise a BNFReleaseNameError error when passed an unexpected filename for the latest local release csv."""
@@ -235,6 +269,7 @@ def test_download_latest_release_invalid_release_name(mock_bnf_data_dir):
     assert len(responses.calls) == 0
 
 
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "exception, response_kwargs",
     [
@@ -336,7 +371,7 @@ def test_get_latest_release_metadata(mocked_odp_response_data, mock_bnf_data_dir
 )
 @responses.activate
 def test_get_latest_release_metadata_failure(
-    mocked_odp_response_data, mock_bnf_data_dir, exception, response_kwargs
+    mock_bnf_data_dir, exception, response_kwargs
 ):
     """Propagate HTTP and timeout errors when fetching metadata for the latest BNF release."""
 
@@ -356,6 +391,7 @@ def test_get_latest_release_metadata_failure(
     )
 
 
+@pytest.mark.django_db
 @responses.activate
 def test_download_csv_success(mock_bnf_data_dir):
     """Download the latest release CSV and return it's Path."""
@@ -379,6 +415,7 @@ def test_download_csv_success(mock_bnf_data_dir):
     assert download_path.read_text() == CSV_FILE
 
 
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "exception, response_kwargs",
     [

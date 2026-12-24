@@ -6,6 +6,7 @@ from django.core.management import call_command
 from requests.exceptions import HTTPError, Timeout
 
 from coding_systems.bnf.data_downloader import (
+    BNFReleaseFileMissingError,
     BNFReleaseNameError,
 )
 from coding_systems.versioning.models import CodingSystemRelease, ReleaseState
@@ -31,6 +32,20 @@ def mock_bnf_data_dir(tmp_path):
 
     for file in csv_files:
         (csv_dir / file).touch()
+
+    return csv_dir
+
+
+@pytest.fixture
+def mock_empty_bnf_data_dir(tmp_path):
+    """Fixture to create a temporary directory with an empty 'bnf' subdirectory:
+
+    tmp_path/
+        └ bnf/
+
+    """
+    csv_dir = tmp_path / "bnf"
+    csv_dir.mkdir()
 
     return csv_dir
 
@@ -121,6 +136,60 @@ def test_import_latest_data_latest_coding_system_release_already_exists(
         "A coding_systems.bnf coding system release already exists for the latest release (90 (2026-08-01)) "
         "and valid from date (2026-08-01)." in captured.out
     )
+
+
+@pytest.mark.django_db
+@patch("coding_systems.bnf.import_data.import_release", autospec=True)
+@patch(
+    "coding_systems.bnf.data_downloader.Downloader._get_download_and_import_metadata"
+)
+@patch("coding_systems.bnf.data_downloader.Downloader._download_csv")
+def test_import_latest_data_no_csv_latest_coding_system_release_already_exists(
+    mock_download_csv,
+    mock_get_download_and_import_metadata,
+    mock_import_release,
+    mock_empty_bnf_data_dir,
+):
+    """Propagate an error when an imported BNF release has no corresponding local CSV file."""
+
+    download_metadata = {
+        "date": "202608",
+        "version": 90,
+        "name": "BNF_CODE_CURRENT_202608_VERSION_90",
+        "url": "https://example.com/download/bnf_code_current_202608_version_90.csv",
+    }
+
+    import_metadata = {
+        "release": "90 (2026-08-01)",
+        "release_name": "90 (2026-08-01)",
+        "valid_from": date(2026, 8, 1),
+        "import_ref": "bnf_code_current_202608_version_90.csv",
+    }
+
+    mock_get_download_and_import_metadata.return_value = (
+        download_metadata,
+        import_metadata,
+    )
+
+    CodingSystemRelease.objects.create(
+        coding_system="bnf",
+        release_name="90 (2026-08-01)",
+        valid_from=date(2026, 8, 1),
+        state=ReleaseState.READY,
+    )
+
+    with pytest.raises(
+        BNFReleaseFileMissingError,
+        match="has already been imported, but its CSV is missing",
+    ):
+        call_command(
+            "import_latest_data",
+            "bnf",
+            mock_empty_bnf_data_dir,
+        )
+
+    mock_download_csv.assert_not_called()
+    mock_import_release.assert_not_called()
 
 
 def test_import_latest_data_latest_coding_system_non_directory_arg(

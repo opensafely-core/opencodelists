@@ -1,4 +1,4 @@
-# /etc/cron.d/dokku-opencodelists-cronfile
+# /etc/cron.d/dokku-opencodelists
 # cron jobs to import latest releases
 # update SLACK_WEBHOOK_URL and SLACK_TEAM_WEBHOOK_URL with relevant channel url
 

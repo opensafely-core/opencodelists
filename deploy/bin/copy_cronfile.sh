@@ -8,7 +8,7 @@ set -euo pipefail
 BIN_DIR="/var/lib/dokku/data/storage/opencodelists/deploy/bin"
 
 CRONFILE="$BIN_DIR/cronfile"
-DEST="/etc/cron.d/dokku-opencodelists-cronfile"
+DEST="/etc/cron.d/dokku-opencodelists"
 sed "s/SLACK_WEBHOOK_URL\=dummy-url/SLACK_WEBHOOK_URL\=$SLACK_WEBHOOK_URL/g" "$CRONFILE" | \
     sed "s/SLACK_TEAM_WEBHOOK_URL\=dummy-url/SLACK_TEAM_WEBHOOK_URL\=$SLACK_TEAM_WEBHOOK_URL/g" > \
     "$DEST"

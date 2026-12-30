@@ -11,7 +11,13 @@ Download the latest BNF release CSV and copy it to the BNF data directory on the
 Dokku bind-mounts this directory into OpenCodelists application containers at `/coding_system_data_block_storage/data/bnf/`. The import command runs inside a container, so it must use this container path.
 
 
-## Downloading and importing the latest release
+## Automated updates
+
+The latest BNF data is imported automatically, via a cron job that runs the script at `deploy/bin/import_latest_release.sh bnf` each Thursday.
+
+## Manual updates
+
+### Downloading and importing the latest release
 
 To download and import the latest BNF coding system release, run:
 ```sh
@@ -21,7 +27,7 @@ dokku run opencodelists python manage.py import_latest_data bnf /coding_system_d
 For details of the implementation, see `coding_systems/bnf/data_downloader.py` and `coding_systems/bnf/import_data.py`.
 
 
-## Downloading the latest release without importing it
+### Downloading the latest release without importing it
 To download the latest BNF release CSV, run:
 
 ```sh
@@ -30,7 +36,7 @@ dokku run opencodelists python manage.py fetch_bnf_data /coding_system_data_bloc
 
 This command downloads the latest release CSV if it is not already available locally, regardless of whether the release has been imported into OpenCodelists.
 
-## Importing a specific release
+### Importing a specific release
 To import an existing BNF release CSV, run:
 
 ```sh

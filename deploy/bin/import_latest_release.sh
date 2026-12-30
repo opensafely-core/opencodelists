@@ -18,10 +18,21 @@ set -euo pipefail
 # Updates to coding systems require restarting the dokku app, so this job is
 # not dokku-managed
 
-# This script should be copied to /var/lib/dokku/data/storage/opencodelists/import_latest_release.sh
-# on dokku3 and run using the cronfile in opencodelists/deploy/bin/
+# This script should be copied from the opencodelists container on dokku3 to the mounted storage directory:
+# Enter the opencodelists container:
+#   dokku enter opencodelists
+# Copy the file and exit:
+#   cp deploy/bin/import_latest_release.sh /storage/deploy/bin/import_latest_release.sh
+#   exit
 
-# SLACK_WEBHOOK_URL and SLACK_TEAM_WEBHOOK_URL are environment variables set in the cronfile on dokku3
+# The script is run on a schedule using the cronfile in opencodelists/deploy/bin/.
+# It can also be run manually as follows:
+#   PATH=/usr/local/bin:/usr/bin:/bin SHELL=/bin/bash SLACK_WEBHOOK_URL=<dummy-value> SLACK_TEAM_WEBHOOK_URL=<dummy-value> /var/lib/dokku/data/storage/opencodelists/deploy/bin/import_latest_release.sh <coding-system>
+# The script output is minimal: "ok" on starting, then "ok" on completion.
+
+# SLACK_WEBHOOK_URL and SLACK_TEAM_WEBHOOK_URL are environment variables
+# set in /etc/cron.d/dokku-opencodelists on dokku3.
+
 # General notification messages (import start, complete etc) are posted to the
 # SLACK_WEBHOOK_URL channel (#tech-noise).  Failures are posted to the
 # SLACK_TEAM_WEBHOOK_URL. This should be set to the channel for the team responsible

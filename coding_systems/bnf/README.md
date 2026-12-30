@@ -13,7 +13,7 @@ Dokku bind-mounts this directory into OpenCodelists application containers at `/
 
 ## Automated updates
 
-The latest BNF data is imported automatically, via a cron job that runs the script at `deploy/bin/import_latest_release.sh bnf` each Thursday.
+The latest BNF data is imported automatically, via a cron job that runs the script at `deploy/bin/import_latest_release.sh` each Thursday.
 
 ## Manual updates
 

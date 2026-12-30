@@ -147,8 +147,21 @@ container to /storage/mappings/bnfdmd.
 We use a mixture of dokku-managed (see [Backups](#Backups) ) and
 [self-managed](https://dokku.com/docs/processes/scheduled-cron-tasks/#self-managed-cron)cron jobs.
 
-For the latter, these are configured via a `cronfile` in `deploy/bin/`
-which should be copied to `/etc/cron.d/` using `copy_cronfile.sh` as `sudo`.
+For the latter, these are configured via a `cronfile` in `deploy/bin/`.
+
+If you update the `cronfile`, enter the `opencodelists` container on `dokku3` and copy the updated file to the mounted storage directory:
+```
+dokku enter opencodelists
+cp deploy/bin/cronfile /storage/deploy/bin/cronfile
+exit
+```
+
+Then, from `dokku3`, copy the cron file to `/etc/cron.d/` using `copy_cronfile.sh` as root:
+```
+sudo SLACK_WEBHOOK_URL="<dummy-value>" SLACK_TEAM_WEBHOOK_URL="<dummy-value>" /var/lib/dokku/data/storage/opencodelists/deploy/bin/copy_cronfile.sh
+```
+
+Values for `SLACK_WEBHOOK_URL` and `SLACK_TEAM_WEBHOOK_URL` can be found in `/etc/cron.d/dokku-opencodelists`.
 
 All cron jobs (both dokku- and self-managed) call functions from `sentry_cron_functions.sh` to enable
 Sentry cron job monitoring. The contents of `deploy/bin` should be copied to

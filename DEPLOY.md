@@ -162,6 +162,7 @@ sudo SLACK_WEBHOOK_URL="<dummy-value>" SLACK_TEAM_WEBHOOK_URL="<dummy-value>" /v
 ```
 
 Values for `SLACK_WEBHOOK_URL` and `SLACK_TEAM_WEBHOOK_URL` can be found in `/etc/cron.d/dokku-opencodelists`.
+These are configured in the BennettBot Slack app [settings](https://api.slack.com/apps/A03UM1N45JN/incoming-webhooks), which requires Collaborator permissions. See [webhook documentation](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/).
 
 All cron jobs (both dokku- and self-managed) call functions from `sentry_cron_functions.sh` to enable
 Sentry cron job monitoring. The contents of `deploy/bin` should be copied to

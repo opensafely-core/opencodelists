@@ -32,6 +32,7 @@ set -euo pipefail
 
 # SLACK_WEBHOOK_URL and SLACK_TEAM_WEBHOOK_URL are environment variables
 # set in /etc/cron.d/dokku-opencodelists on dokku3.
+# Information on their configuration is documented in DEPLOY.md.
 
 # General notification messages (import start, complete etc) are posted to the
 # SLACK_WEBHOOK_URL channel (#tech-noise).  Failures are posted to the
